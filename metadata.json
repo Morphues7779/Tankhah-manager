@@ -1,0 +1,5 @@
+{
+  "name": "tankhah manager",
+  "description": "A comprehensive petty cash management system with Persian language support, reporting, AI analysis, and role-based access control.",
+  "requestFramePermissions": []
+}

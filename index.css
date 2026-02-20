@@ -1,0 +1,212 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    @apply h-full overflow-hidden;
+  }
+
+  body {
+    @apply font-vazir bg-slate-900 text-slate-100 transition-colors duration-300;
+    user-select: none;
+    -webkit-user-select: none;
+    /* Default to dark scheme for browser UI elements (scrollbar, cursor) */
+    color-scheme: dark;
+  }
+
+  /* Allow text selection in inputs and content areas */
+  input, textarea, [contenteditable], table, .selectable-text {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+}
+
+/* Custom Animations */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05); 
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2); 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4); 
+}
+
+/* Glass Utility - Default Dark */
+.glass-panel {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-lg transition-all duration-300;
+}
+
+.glass-input {
+  @apply bg-black/20 border border-white/10 text-white focus:bg-black/40 focus:border-emerald-500/50 transition-colors caret-white;
+}
+
+/* -------------------------------------------------------- */
+/* LIGHT MODE OVERRIDES                                     */
+/* -------------------------------------------------------- */
+
+.light-mode {
+  @apply bg-slate-50 text-slate-800;
+  /* CRITICAL: Tells the browser to render system UI (cursor, scrollbar) for light background */
+  color-scheme: light; 
+}
+
+/* Override Glass Panel for Light Mode - Translucent White */
+.light-mode .glass-panel {
+  @apply bg-white/80 backdrop-blur-xl border border-white/60 shadow-xl;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+}
+
+/* Override Inputs for Light Mode - AGGRESSIVE FIX FOR CURSOR/TEXT */
+.light-mode input,
+.light-mode textarea,
+.light-mode select,
+.light-mode .glass-input {
+  /* Increased contrast: Use slightly darker background (slate-200/50) so white inputs stand out on focus */
+  @apply bg-slate-200/50 border-slate-300 focus:bg-white focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 backdrop-blur-sm;
+  
+  /* CRITICAL: Force colors to be dark slate */
+  color: #0f172a !important; 
+  caret-color: #0f172a !important;
+}
+
+/* Ensure placeholder is visible but distinct in light mode */
+.light-mode input::placeholder,
+.light-mode textarea::placeholder {
+  color: #64748b !important; /* Slate 500 - Darker than before */
+  opacity: 1;
+}
+
+/* Fix Browser Autofill styles (Yellow background issue & Text Color) */
+.light-mode input:-webkit-autofill,
+.light-mode input:-webkit-autofill:hover, 
+.light-mode input:-webkit-autofill:focus, 
+.light-mode textarea:-webkit-autofill,
+.light-mode textarea:-webkit-autofill:hover,
+.light-mode textarea:-webkit-autofill:focus,
+.light-mode select:-webkit-autofill,
+.light-mode select:-webkit-autofill:hover,
+.light-mode select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #0f172a !important;
+  caret-color: #0f172a !important;
+  /* Use a transition to delay the yellow background indefinitely if desired, or let it match light theme */
+  transition: background-color 5000s ease-in-out 0s;
+  box-shadow: 0 0 0px 1000px rgba(255, 255, 255, 0.8) inset !important;
+}
+
+/* 
+   COLOR MAPPINGS FOR LIGHT MODE 
+*/
+
+/* Standard Text Inversions */
+.light-mode .text-white { color: theme('colors.slate.900'); }
+.light-mode .text-slate-100 { color: theme('colors.slate.800'); }
+.light-mode .text-slate-200 { color: theme('colors.slate.700'); }
+.light-mode .text-slate-300 { color: theme('colors.slate.500'); }
+.light-mode .text-slate-400 { color: theme('colors.slate.400'); }
+
+/* IMPORTANT: Utility to FORCE white text even in light mode (for buttons, badges, colored icons) */
+.light-mode .force-text-white, 
+.light-mode .text-white.force-text-white {
+  color: #ffffff !important;
+}
+
+/* Colored Text Inversions for visibility on white */
+.light-mode .text-emerald-200 { color: theme('colors.emerald.700'); }
+.light-mode .text-emerald-300 { color: theme('colors.emerald.600'); }
+.light-mode .text-emerald-400 { color: theme('colors.emerald.600'); }
+
+.light-mode .text-blue-200 { color: theme('colors.blue.700'); }
+.light-mode .text-blue-300 { color: theme('colors.blue.600'); }
+.light-mode .text-blue-400 { color: theme('colors.blue.600'); }
+
+.light-mode .text-amber-200 { color: theme('colors.amber.700'); }
+.light-mode .text-amber-300 { color: theme('colors.amber.600'); }
+.light-mode .text-amber-400 { color: theme('colors.amber.600'); }
+
+.light-mode .text-red-200 { color: theme('colors.red.700'); }
+.light-mode .text-red-300 { color: theme('colors.red.600'); }
+.light-mode .text-red-400 { color: theme('colors.red.600'); }
+
+/* Background & Border Inversions */
+.light-mode .bg-white\/5 { @apply bg-slate-200/50 border-slate-200; }
+.light-mode .bg-white\/10 { @apply bg-slate-200/70 border-slate-200; }
+.light-mode .bg-black\/10 { @apply bg-slate-100/50; }
+.light-mode .bg-black\/20 { @apply bg-slate-200/50 border-slate-200; }
+.light-mode .border-white\/10 { @apply border-slate-200; }
+.light-mode .border-white\/5 { @apply border-slate-100; }
+.light-mode .divide-white\/5 > :not([hidden]) ~ :not([hidden]) { @apply divide-slate-200; }
+
+/* Table specifics */
+.light-mode .glass-panel table thead {
+  @apply bg-slate-100/50 text-slate-700 border-b border-slate-200;
+}
+.light-mode .glass-panel table tbody tr:hover {
+  @apply bg-white/60;
+}
+
+/* Select Option Fix */
+.light-mode select option {
+  @apply bg-white text-slate-900;
+}
+
+/* Scrollbar Light Mode */
+.light-mode ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.02);
+}
+.light-mode ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2); 
+}
+.light-mode ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.4); 
+}
+
+/* Date picker fix */
+::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.6;
+  cursor: pointer;
+}
+.light-mode ::-webkit-calendar-picker-indicator {
+  filter: invert(0);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.05);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.2);
+  border-radius: 3px;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+}
